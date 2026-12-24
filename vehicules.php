@@ -157,7 +157,7 @@ try {
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="border-b border-gray-200 bg-gray-50 text-xs font-semibold uppercase text-gray-500">
-                        <th class="px-6 py-3.5">Image</th>
+
                         <th class="px-6 py-3.5">Véhicule</th>
                         <th class="px-6 py-3.5">Immatriculation</th>
                         <th class="px-6 py-3.5">Prix / jour (centimes)</th>
@@ -167,7 +167,6 @@ try {
                 <tbody class="divide-y divide-gray-200 text-sm">
                     <?php foreach ($vehicules as $v): ?>
                         <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-4 text-gray-400 text-xs">—</td>
                             <td class="px-6 py-4 font-medium"><?= e($v['marque'] . ' ' . $v['modele']) ?></td>
                             <td class="px-6 py-4"><?= e($v['immatriculation']) ?></td>
                             <td class="px-6 py-4"><?= (int)$v['prix_par_jour'] ?></td>
