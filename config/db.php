@@ -9,7 +9,7 @@ function db() {
         $port = '3306';
         $dbname = 'kraya_db'; 
         $user = 'root';
-        $pass = '';           
+        $pass = 'aissa12458';           
 
         $dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4";
 
