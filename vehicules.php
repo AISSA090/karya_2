@@ -26,6 +26,14 @@
             <h1 class="text-2xl font-bold">Gestion des Véhicules</h1>
             <p class="text-sm text-gray-500">Parc automobile disponible à la location</p>
         </div>
+                <?php if (!empty($errors)): ?>
+                <div class="bg-red-50 border border-red-200 text-red-700 text-sm p-3 rounded-lg mb-4">
+                <?php foreach ($errors as $err): ?>
+                <p><?= e($err) ?></p>
+                <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+
 
         <!-- Form Card -->
         <div class="bg-white border border-gray-200 rounded-xl p-6">

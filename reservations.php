@@ -31,6 +31,14 @@
         <div class="bg-white border border-gray-200 rounded-xl p-6">
             <h2 class="text-lg font-semibold mb-4">Ajouter / Modifier une réservation</h2>
             <div class="hidden bg-red-50 border border-red-200 text-red-700 text-sm p-3 rounded-lg mb-4"></div>
+            
+                <?php if (!empty($errors)): ?>
+                <div class="bg-red-50 border border-red-200 text-red-700 text-sm p-3 rounded-lg mb-4">
+                <?php foreach ($errors as $err): ?>
+                <p><?= e($err) ?></p>
+                <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
 
             <form method="POST" action="reservations.php" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
                 <div>
