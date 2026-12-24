@@ -108,37 +108,38 @@ try {
                 <p class="text-sm text-gray-500">Ajouter, rechercher et gérer les clients</p>
             </div>
             <form method="GET" action="clients.php">
-                <input type="text" name="q" placeholder="Rechercher par nom..."
+                <input type="text" name="q" value="<?= e($q) ?>" placeholder="Rechercher par nom..."
                        class="w-64 px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
             </form>
         </div>
 
-        <!-- Form Card -->
         <div class="bg-white border border-gray-200 rounded-xl p-6">
             <h2 class="text-lg font-semibold mb-4">Ajouter / Modifier un client</h2>
-            <div class="hidden bg-red-50 border border-red-200 text-red-700 text-sm p-3 rounded-lg mb-4"></div>
-                <?php if (!empty($errors)): ?>
+
+            <?php if (!empty($errors)): ?>
                 <div class="bg-red-50 border border-red-200 text-red-700 text-sm p-3 rounded-lg mb-4">
-                <?php foreach ($errors as $err): ?>
-                <p><?= e($err) ?></p>
-                <?php endforeach; ?>
+                    <?php foreach ($errors as $err): ?>
+                        <p><?= e($err) ?></p>
+                    <?php endforeach; ?>
                 </div>
-                <?php endif; ?>
+            <?php endif; ?>
 
             <form method="POST" action="clients.php" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                <input type="hidden" name="client_id" value="<?= (int)($editClient['client_id'] ?? 0) ?>">
+
                 <div>
                     <label for="nom" class="block text-sm font-medium text-gray-700 mb-1">Nom (2 à 40 car.)</label>
-                    <input type="text" id="nom" name="nom" required
+                    <input type="text" id="nom" name="nom" value="<?= e($editClient['nom'] ?? '') ?>" required
                            class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label for="telephone" class="block text-sm font-medium text-gray-700 mb-1">Téléphone (06XXXXXXXX)</label>
-                    <input type="text" id="telephone" name="telephone" required
+                    <input type="text" id="telephone" name="telephone" value="<?= e($editClient['telephone'] ?? '') ?>" required
                            class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
                     <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                    <input type="email" id="email" name="email"
+                    <input type="email" id="email" name="email" value="<?= e($editClient['email'] ?? '') ?>"
                            class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div class="md:col-span-3 flex gap-2">
@@ -148,7 +149,6 @@ try {
             </form>
         </div>
 
-        <!-- Empty Table -->
         <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -159,24 +159,19 @@ try {
                         <th class="px-6 py-3.5 text-right">Actions</th>
                     </tr>
                 </thead>
-                <?php if (!empty($error)): ?>
-    <div class="bg-red-50 border border-red-200 text-red-700 text-sm p-3 rounded-lg mb-4">
-        <?= e($error) ?>
-    </div>
-<?php endif; ?>
                 <tbody class="divide-y divide-gray-200 text-sm">
-                   <?php foreach ($clients as $c): ?>
-                    <tr class="hover:bg-gray-50">
-                     <td class="px-6 py-4 font-medium"><?= e($c['nom']) ?></td>
-                    <td class="px-6 py-4"><?= e($c['telephone']) ?></td>
-                   <td class="px-6 py-4"><?= e($c['email']) ?></td>
-                 <td class="px-6 py-4 text-right space-x-2">
-                 <a href="clients.php?edit=<?= (int)$c['client_id'] ?>" class="text-blue-600 hover:underline">Modifier</a>
-                    <a href="clients.php?delete=<?= (int)$c['client_id'] ?>" class="text-red-600 hover:underline">Supprimer</a>
-            </td>
-        </tr>
-    <?php endforeach; ?>
-</tbody>
+                    <?php foreach ($clients as $c): ?>
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 font-medium"><?= e($c['nom']) ?></td>
+                            <td class="px-6 py-4"><?= e($c['telephone']) ?></td>
+                            <td class="px-6 py-4"><?= e($c['email']) ?></td>
+                            <td class="px-6 py-4 text-right space-x-2">
+                                <a href="clients.php?edit=<?= (int)$c['client_id'] ?>" class="text-blue-600 hover:underline">Modifier</a>
+                                <a href="clients.php?delete=<?= (int)$c['client_id'] ?>" class="text-red-600 hover:underline">Supprimer</a>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
             </table>
         </div>
     </main>
