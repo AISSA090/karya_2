@@ -1,15 +1,81 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
 require_once 'config/db.php';
 
+$errors = [];
+$editClient = null;
+$q = trim($_GET['q'] ?? '');
+
+if (isset($_GET['delete'])) {
+    $deleteId = filter_var($_GET['delete'], FILTER_VALIDATE_INT);
+    if ($deleteId) {
+        try {
+            $check = db()->prepare("SELECT COUNT(*) FROM reservation WHERE client_id = ?");
+            $check->execute([$deleteId]);
+            if ((int)$check->fetchColumn() > 0) {
+                $errors[] = "Impossible de supprimer : ce client a des réservations.";
+            } else {
+                $del = db()->prepare("DELETE FROM client WHERE client_id = ?");
+                $del->execute([$deleteId]);
+                redirect('clients.php');
+            }
+        } catch (PDOException $ex) {
+            $errors[] = "Erreur lors de la suppression.";
+        }
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id = filter_var($_POST['client_id'] ?? 0, FILTER_VALIDATE_INT) ?: 0;
+    $nom = trim($_POST['nom'] ?? '');
+    $telephone = trim($_POST['telephone'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+
+    if (mb_strlen($nom) < 2 || mb_strlen($nom) > 40) {
+        $errors[] = "Nom invalide (2 à 40 caractères).";
+    }
+    if (!preg_match('/^0[67]\d{8}$/', $telephone)) {
+        $errors[] = "Téléphone invalide (ex: 0612345678).";
+    }
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = "Email invalide.";
+    }
+
+    if (empty($errors)) {
+        try {
+            if ($id > 0) {
+                $stmt = db()->prepare("UPDATE client SET nom = ?, telephone = ?, email = ? WHERE client_id = ?");
+                $stmt->execute([$nom, $telephone, $email, $id]);
+            } else {
+                $stmt = db()->prepare("INSERT INTO client (nom, prenom, telephone, email, ville, date_obt_permis) VALUES (?, '', ?, ?, '', CURDATE())");
+                $stmt->execute([$nom, $telephone, $email]);
+            }
+            redirect('clients.php');
+        } catch (PDOException $ex) {
+            $errors[] = "Erreur d'enregistrement (vérifiez que le téléphone est unique).";
+        }
+    }
+}
+
+if (isset($_GET['edit'])) {
+    $editId = filter_var($_GET['edit'], FILTER_VALIDATE_INT);
+    if ($editId) {
+        $stmt = db()->prepare("SELECT * FROM client WHERE client_id = ?");
+        $stmt->execute([$editId]);
+        $editClient = $stmt->fetch() ?: null;
+    }
+}
+
 try {
-    $stmt = db()->query("SELECT client_id, nom, telephone, email FROM client ORDER BY nom ASC");
+    if ($q !== '') {
+        $stmt = db()->prepare("SELECT client_id, nom, telephone, email FROM client WHERE nom LIKE ? ORDER BY nom ASC");
+        $stmt->execute(['%' . $q . '%']);
+    } else {
+        $stmt = db()->query("SELECT client_id, nom, telephone, email FROM client ORDER BY nom ASC");
+    }
     $clients = $stmt->fetchAll();
 } catch (PDOException $ex) {
     $clients = [];
-    $error = "Failed ";
+    $errors[] = "Impossible de charger les clients.";
 }
 ?>
 <!DOCTYPE html>
