@@ -58,7 +58,7 @@ INSERT INTO entretien (entretien_id, vehicule_id, type, date_prevue, date_realis
 (8, 1, 'vidange', '2027-01-02', NULL, 45000),
 (9, 6, 'revision', '2027-03-15', NULL, 120000);
   
---paiement
+-- paiement
 INSERT INTO paiement (paiement_id, reservation_id, montant, mode, date_paiement) VALUES
 (1, 1, 75000, 'especes', '2026-09-08'),
 (2, 2, 300000, 'carte', '2026-09-10'),

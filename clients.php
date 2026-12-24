@@ -1,5 +1,16 @@
 <?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 require_once 'config/db.php';
+
+try {
+    $stmt = db()->query("SELECT client_id, nom, telephone, email FROM client ORDER BY nom ASC");
+    $clients = $stmt->fetchAll();
+} catch (PDOException $ex) {
+    $clients = [];
+    $error = "Failed ";
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -75,8 +86,24 @@ require_once 'config/db.php';
                         <th class="px-6 py-3.5 text-right">Actions</th>
                     </tr>
                 </thead>
+                <?php if (!empty($error)): ?>
+    <div class="bg-red-50 border border-red-200 text-red-700 text-sm p-3 rounded-lg mb-4">
+        <?= e($error) ?>
+    </div>
+<?php endif; ?>
                 <tbody class="divide-y divide-gray-200 text-sm">
-                </tbody>
+                   <?php foreach ($clients as $c): ?>
+                    <tr class="hover:bg-gray-50">
+                     <td class="px-6 py-4 font-medium"><?= e($c['nom']) ?></td>
+                    <td class="px-6 py-4"><?= e($c['telephone']) ?></td>
+                   <td class="px-6 py-4"><?= e($c['email']) ?></td>
+                 <td class="px-6 py-4 text-right space-x-2">
+                 <a href="clients.php?edit=<?= (int)$c['client_id'] ?>" class="text-blue-600 hover:underline">Modifier</a>
+                    <a href="clients.php?delete=<?= (int)$c['client_id'] ?>" class="text-red-600 hover:underline">Supprimer</a>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+</tbody>
             </table>
         </div>
     </main>

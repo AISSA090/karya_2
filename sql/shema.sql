@@ -49,9 +49,9 @@ CREATE TABLE entretien (
     vehicule_id INT Not NUll ,
     type VARCHAR(50) NOT NULL ,
     date_prevue Date NOT NULL ,
-    datee_realise Date NULL , 
+    date_realisee Date NULL , 
     cout  INT NOT NULL , 
-    CHECK ( date_realise IS NULL OR date_realise >= date_prevue),
+    CHECK ( date_realisee IS NULL OR date_realisee >= date_prevue),
     FOREIGN KEY (vehicule_id) REFERENCES vehicule(vehicule_id) ON DELETE RESTRICT , 
     CHECK ( cout >=0)
 );
